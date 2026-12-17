@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatEVM × poidh — Onchain Bounty Oracle & Replay Studio</title>
+  <meta name="description" content="Permissionless Ethereum L1 ChatEVM × poidh v3 bounty studio: live BPE token meter, onchain oracle inference, ERC-721 reprompt lab, and deterministic replay() verification. Built for poidh Bounty #1601." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://konoyaarou-bakka.github.io/chatevm-x-poidh/" />
+  <meta property="og:title" content="ChatEVM × poidh — Built for Bounty #1601" />
+  <meta property="og:description" content="Zero-backend app connecting Ethereum Mainnet ChatEVM (0x3165…c6d0) with poidh v3 smart contracts and /data across Base, Arbitrum, and Mainnet." />
+  <meta property="og:image" content="https://konoyaarou-bakka.github.io/chatevm-x-poidh/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChatEVM × poidh — Bounty #1601" />
+  <meta name="twitter:description" content="Onchain ChatEVM bounty forge, ERC-721 reprompt matcher, and replay() verifier." />
+  <meta name="twitter:image" content="https://konoyaarou-bakka.github.io/chatevm-x-poidh/og-image.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span>ChatEVM × poidh</span>
+        <span class="badge">BOUNTY #1601 · ZERO BACKEND</span>
+      </div>
+      <div class="topbar-links">
+        <a class="btn-ghost" href="https://chatevm.abxfs.app" target="_blank" rel="noopener">ChatEVM (abxfs.app) ↗</a>
+        <a class="btn-ghost" href="https://poidh.xyz/base/bounty/1601" target="_blank" rel="noopener">poidh Bounty #1601 ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Trustless Onchain Bounty Forge & Replay Verifier</h1>
+      <p>
+        Combines <strong>ChatEVM</strong> on Ethereum Mainnet (<code>0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0</code>) with live <strong>poidh v3</strong> contracts and <code>/data</code> across Base, Arbitrum, and Ethereum.
+        Uses the exact 12-token BPE pipeline, verifies every inference via <code>replay(bytes,bytes32)</code>, inspects ChatEVM ERC-721 tokens for reprompt pairing, and outputs ready-to-broadcast poidh calldata.
+      </p>
+    </section>
+
+    <div class="tab-bar">
+      <button class="btn-secondary active" data-panel-tab="forge" type="button">1. Bounty Forge & Calldata</button>
+      <button class="btn-secondary" data-panel-tab="nft" type="button">2. ChatEVM NFT × poidh Lab</button>
+      <button class="btn-secondary" data-panel-tab="verify" type="button">3. Trustless replay() Verifier</button>
+    </div>
+
+    <section id="tab-forge" class="panel">
+      <select id="open-bounties-select" class="full-select" aria-label="Live open poidh bounties">
+        <option value="">Loading live open poidh bounties…</option>
+      </select>
+
+      <form id="bounty-load-form" class="row-form">
+        <input id="bounty-ref-input" type="text" value="base:1601" placeholder="Paste poidh.xyz URL or chain:id (e.g. base:1601, arbitrum:235)" />
+        <button class="btn-secondary" type="submit">Load Bounty Onchain</button>
+      </form>
+      <div id="bounty-status" class="status-line"></div>
+
+      <div id="bounty-details" class="bounty-box"></div>
+
+      <div class="prompt-editor">
+        <div class="row-form">
+          <select id="distill-mode" aria-label="Distillation mode">
+            <option value="prophecy">Prophecy Mode</option>
+            <option value="verdict">Judge Proof Mode</option>
+            <option value="dare">Dare Mode</option>
+            <option value="remix">Remix Mode</option>
+          </select>
+          <button id="distill-btn" class="btn-secondary" type="button">Auto-Distill ≤12 BPE Tokens</button>
+        </div>
+
+        <div class="row-form">
+          <input id="prompt-input" type="text" value="who wins onchain?" placeholder="Enter sanitized prompt (<=12 BPE tokens)..." />
+          <button id="run-chat-btn" class="btn-primary" type="button">Run ChatEVM on Ethereum L1</button>
+        </div>
+
+        <div id="token-meter" class="token-meter"></div>
+        <div id="token-pills" class="token-pills"></div>
+        <div id="chat-status" class="status-line"></div>
+      </div>
+
+      <div id="inference-output" class="hidden"></div>
+      <div id="proof-canvas-panel" class="canvas-panel hidden">
+        <canvas id="proof-canvas"></canvas>
+      </div>
+    </section>
+
+    <section id="tab-nft" class="panel hidden">
+      <form id="nft-form" class="row-form">
+        <input id="nft-id-input" type="number" min="0" max="9999" value="9999" placeholder="ChatEVM Token ID (0-9999)" />
+        <button class="btn-primary" type="submit">Inspect ERC-721 on Ethereum L1</button>
+        <button class="btn-ghost" data-nft-id="0" type="button">#0</button>
+        <button class="btn-ghost" data-nft-id="42" type="button">#42</button>
+        <button class="btn-ghost" data-nft-id="9999" type="button">#9999</button>
+      </form>
+      <div id="nft-status" class="status-line"></div>
+      <div id="nft-output" class="hidden"></div>
+    </section>
+
+    <section id="tab-verify" class="panel hidden">
+      <form id="verify-form" class="stack-form">
+        <div class="row-form">
+          <select id="verify-chain">
+            <option value="base">Base</option>
+            <option value="arbitrum">Arbitrum</option>
+            <option value="mainnet">Ethereum Mainnet</option>
+          </select>
+          <input id="verify-bounty" type="number" value="1601" placeholder="poidh Frontend Bounty ID" />
+        </div>
+        <input id="verify-prompt" type="text" placeholder="Exact ChatEVM read prompt" />
+        <input id="verify-seed" type="text" placeholder="0x... 32-byte seed returned by chat()" />
+        <button class="btn-primary" type="submit">Re-Execute replay(bytes, bytes32) on Ethereum L1</button>
+      </form>
+      <div id="verify-output" class="status-line"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        Credits: <a href="https://chatevm.abxfs.app" target="_blank" rel="noopener">ChatEVM by ryley-o.eth (CC0)</a> ·
+        <a href="https://poidh.xyz/base/bounty/1601" target="_blank" rel="noopener">poidh Bounty #1601</a> ·
+        <a href="https://github.com/Konoyaarou-Bakka/chatevm-x-poidh" target="_blank" rel="noopener">GitHub (MIT) ↗</a>
+      </div>
+      <div>100% Static, Permissionless, Maintenance-Free · MIT Open Source</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
